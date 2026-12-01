@@ -26,7 +26,7 @@ jobs:
           persist-credentials: false
       - run: ./lint.sh shell
 
-  swift:
+  swift-lint:
     runs-on: macos-latest
     permissions:
       contents: read
@@ -35,6 +35,19 @@ jobs:
         with:
           persist-credentials: false
       - run: ./lint.sh swift
+
+  swift:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26, macos-26-intel]
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - run: ./build.sh
       - run: Tests/build.sh
       - run: Tests/build/tests
